@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خريطة الأنبياء الـ 25 — نسخة مبسّطة للجميع</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: IBM Plex Sans Arabic & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F4',
+            card: '#FFFFFF',
+            softBorder: '#E6E1D6',
+            emeraldCalm: '#1B5E4A',
+            emeraldLight: '#ECF4F1',
+            amberWarm: '#A9711B',
+            amberLight: '#FDF6E7',
+            warmGray: '#7E786B',
+            ink: '#22201C',
+            mutedInk: '#656056',
+          },
+          fontFamily: {
+            ui: ['"IBM Plex Sans Arabic"', 'Tahoma', 'sans-serif'],
+            amiri: ['Amiri', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-paper: #FAF8F4;
+      --border-soft: #E6E1D6;
+      --emerald: #1B5E4A;
+      --emerald-light: #ECF4F1;
+      --amber: #A9711B;
+      --amber-light: #FDF6E7;
+      --warm-gray: #7E786B;
+      --ink: #22201C;
+      --muted: #656056;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', Georgia, serif;
+    }
+
+    /* Subtle Islamic geometric pattern only in header */
+    .islamic-header-bg {
+      background-color: #FAF8F4;
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231B5E4A' stroke-opacity='0.045' stroke-width='0.9'%3E%3Cpath d='M36 4L68 36L36 68L4 36Z'/%3E%3Cpath d='M16 16H56V56H16Z'/%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Prophet Card Base */
+    .prophet-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E6E1D6;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(34, 32, 28, 0.035);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+
+    .prophet-card:hover {
+      transform: translateY(-2px);
+      border-color: #1B5E4A;
+      box-shadow: 0 8px 22px rgba(27, 94, 74, 0.09);
+    }
+
+    .prophet-card.is-hero {
+      border-color: #1B5E4A;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAF8 100%);
+      box-shadow: 0 6px 20px rgba(27, 94, 74, 0.08);
+    }
+
+    .prophet-card.is-seal {
+      border: 2px solid #1B5E4A;
+      box-shadow: 0 0 0 3px #FDF6E7, 0 0 0 4.5px #A9711B55, 0 8px 24px rgba(27, 94, 74, 0.12);
+      background: linear-gradient(180deg, #F3F9F6 0%, #FFFDF8 100%);
+    }
+
+    .prophet-card.is-dimmed {
+      opacity: 0.22;
+      filter: grayscale(0.5);
+    }
+
+    .prophet-card.is-highlighted {
+      border-color: #1B5E4A;
+      box-shadow: 0 0 0 3px rgba(27, 94, 74, 0.16), 0 8px 22px rgba(27, 94, 74, 0.1);
+    }
+
+    .prophet-card.is-selected {
+      border-color: #1B5E4A !important;
+      box-shadow: 0 0 0 3px rgba(27, 94, 74, 0.28), 0 10px 24px rgba(27, 94, 74, 0.14) !important;
+    }
+
+    /* Dashed connector line */
+    .connector-line-v {
+      width: 2px;
+      background-color: #1B5E4A;
+      opacity: 0.7;
+    }
+
+    .connector-line-v.is-dashed {
+      width: 0;
+      background: none;
+      border-right: 2px dashed #7E786B;
+      opacity: 0.85;
+    }
+
+    .connector-line-h {
+      height: 2px;
+      background-color: #1B5E4A;
+      opacity: 0.7;
+    }
+
+    .connector-line-h.is-dashed {
+      height: 0;
+      background: none;
+      border-top: 2px dashed #7E786B;
+      opacity: 0.85;
+    }
+
+    /* Slide-over / Bottom Sheet Drawer */
+    #detailDrawer {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+      #detailDrawer.is-closed {
+        transform: translateX(-105%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      #detailDrawer.is-open {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    @media (max-width: 767px) {
+      #detailDrawer.is-closed {
+        transform: translateY(105%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      #detailDrawer.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    /* Question mark tooltip button */
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px dashed #7E786B;
+      background-color: #F5F2EC;
+      color: #5E594E;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .q-badge:hover {
+      background-color: #FDF6E7;
+      border-color: #A9711B;
+      color: #A9711B;
+      transform: scale(1.08);
+    }
+
+    /* Toast */
+    #toastBox {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F0E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC8BA;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- HEADER & SIMPLE CONTROL BAR                               -->
+  <!-- ========================================================= -->
+  <header class="islamic-header-bg border-b border-softBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-5">
+      <!-- Title & Subtitle -->
+      <div class="text-center max-w-2xl mx-auto space-y-1.5">
+        <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-emeraldCalm leading-snug" data-ui-ar="خريطة الأنبياء الـ 25" data-ui-full="خَرِيطَةُ الأَنْبِيَاءِ الـ 25">خريطة الأنبياء الـ 25</h1>
+        <p class="text-sm sm:text-base text-mutedInk leading-relaxed" id="headerSubtitle">الأنبياء المذكورون بالاسم في القرآن الكريم، من آدَمَ إلى مُحَمَّدٍ ﷺ</p>
+      </div>
+
+      <!-- Segmented Mode Toggle + Light Options -->
+      <div class="mt-5 flex flex-col md:flex-row items-center justify-center gap-3">
+        <!-- Main Segmented Toggle -->
+        <div class="inline-flex p-1 rounded-2xl bg-[#EFEBE2] border border-softBorder shadow-inner w-full sm:w-auto" role="tablist" aria-label="وضع العرض">
+          <button
+            id="modeSimpleBtn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-card text-emeraldCalm shadow-sm"
+            data-ui-ar="مبسّط للجمهور"
+            data-ui-full="مُبَسَّطٌ لِلْجُمْهُورِ"
+          >مبسّط للجمهور</button>
+          <button
+            id="modeDetailsBtn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-mutedInk hover:text-ink"
+            data-ui-ar="عرض التفاصيل والخلافات"
+            data-ui-full="عَرْضُ التَّفَاصِيلِ وَالخِلَافَاتِ"
+          >عرض التفاصيل والخلافات</button>
+        </div>
+
+        <!-- Secondary Light Toggles -->
+        <div class="flex items-center gap-2">
+          <!-- Tashkeel 3-state button -->
+          <button
+            id="tashkeelCycleBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-card border border-softBorder text-ink hover:border-emeraldCalm transition flex items-center gap-1.5 shadow-sm"
+            title="تغيير مستوى التشكيل"
+          >
+            <span class="w-2 h-2 rounded-full bg-emeraldCalm" id="tashkeelDot"></span>
+            <span id="tashkeelLabel">تشكيل ذكي</span>
+          </button>
+
+          <!-- English Toggle -->
+          <button
+            id="englishToggleBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-card border border-softBorder text-mutedInk hover:border-emeraldCalm hover:text-emeraldCalm transition shadow-sm"
+            title="إظهار أو إخفاء الأسماء الإنجليزية"
+          >EN</button>
+        </div>
+      </div>
+
+      <!-- Search + Quick Filter Pills -->
+      <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 max-w-4xl mx-auto">
+        <!-- Simple Search Input -->
+        <div class="relative sm:w-64">
+          <svg class="w-4 h-4 text-mutedInk/70 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20L16.5 16.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث بالاسم أو اللقب..."
+            class="w-full pr-9 pl-8 py-2 text-xs sm:text-sm rounded-xl bg-card border border-softBorder focus:outline-none focus:ring-2 focus:ring-emeraldCalm/20 focus:border-emeraldCalm transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-mutedInk hover:text-ink text-xs font-bold p-1"
+            aria-label="مسح البحث"
+          >✕</button>
+        </div>
+
+        <!-- Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 justify-start sm:justify-center">
+          <button data-filter="all" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition bg-emeraldCalm text-white border-emeraldCalm">الكل (25)</button>
+          <button data-filter="ulul_azm" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-card text-mutedInk border-softBorder hover:border-emeraldCalm hover:text-emeraldCalm">أولو العزم (5)</button>
+          <button data-filter="al_anam" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-card text-mutedInk border-softBorder hover:border-emeraldCalm hover:text-emeraldCalm">سورة الأنعام (18)</button>
+          <button data-filter="ibrahim_house" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-card text-mutedInk border-softBorder hover:border-emeraldCalm hover:text-emeraldCalm">بيت إبراهيم</button>
+        </div>
+      </div>
+
+      <!-- Compact Single-Line Legend -->
+      <div id="compactLegend" class="mt-4 pt-3 border-t border-softBorder/80 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-mutedInk"></div>
+
+      <!-- Active Filter Counter Bar -->
+      <div id="filterStatusBar" class="hidden mt-3 max-w-md mx-auto rounded-xl bg-emeraldLight border border-emeraldCalm/25 px-3.5 py-1.5 flex items-center justify-between gap-2 text-xs text-emeraldCalm">
+        <span id="filterStatusText" class="font-medium"></span>
+        <button id="resetFilterBtn" type="button" class="font-bold underline hover:opacity-80">إعادة الضبط</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT: 4 CLEAN STATIONS                            -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
+    <!-- Dynamic 4 Stations Container -->
+    <div id="stationsContainer" class="space-y-8"></div>
+
+    <!-- ======================================================= -->
+    <!-- EXTRA SECTIONS (VISIBLE ONLY IN DETAILS MODE)           -->
+    <!-- ======================================================= -->
+    <section id="detailsExtraSections" class="hidden space-y-6 pt-4 border-t border-softBorder">
+      <!-- Download JSON Bar -->
+      <div class="bg-card rounded-2xl border border-softBorder p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-emeraldCalm">ملف البيانات النظيف (JSON)</h2>
+          <p class="text-xs sm:text-sm text-mutedInk mt-0.5">يضم جميع الأنبياء الـ 25، العلاقات المصنّفة، الألقاب، الملاحظات، والأحاديث السياقية بالمصادر الـ 7 المعتمدة فقط.</p>
+        </div>
+        <button
+          id="downloadJsonBtn"
+          type="button"
+          class="shrink-0 px-4 py-2.5 rounded-xl bg-emeraldCalm text-white text-xs sm:text-sm font-semibold hover:bg-emeraldCalm/90 transition flex items-center justify-center gap-2 shadow-sm"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span>تحميل prophets_25_simple.json</span>
+        </button>
+      </div>
+
+      <!-- 7 Approved Sources -->
+      <details class="bg-card rounded-2xl border border-softBorder group" open>
+        <summary class="px-5 py-4 cursor-pointer list-none flex items-center justify-between gap-2 select-none">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-emeraldCalm">المراجع الـ 7 المعتمدة فقط</h2>
+            <p class="text-xs text-mutedInk mt-0.5">المصادر التي بُنيت عليها هذه الخريطة للمراجعة العلمية.</p>
+          </div>
+          <span class="w-7 h-7 rounded-full bg-paper border border-softBorder flex items-center justify-center text-mutedInk text-xs transition group-open:rotate-180">▼</span>
+        </summary>
+        <div class="px-5 pb-5 pt-1 border-t border-softBorder/70">
+          <ol id="approvedSourcesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mt-3 text-xs sm:text-sm text-ink"></ol>
+        </div>
+      </details>
+
+      <!-- Excluded Characters -->
+      <details class="bg-card rounded-2xl border border-softBorder group" open>
+        <summary class="px-5 py-4 cursor-pointer list-none flex items-center justify-between gap-2 select-none">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-emeraldCalm">شخصيات مشهورة لماذا ليست ضمن الـ 25؟</h2>
+            <p class="text-xs text-mutedInk mt-0.5">توضيح سريع لرفع التساؤل الشائع لدى القراء.</p>
+          </div>
+          <span class="w-7 h-7 rounded-full bg-paper border border-softBorder flex items-center justify-center text-mutedInk text-xs transition group-open:rotate-180">▼</span>
+        </summary>
+        <div class="px-5 pb-5 pt-1 border-t border-softBorder/70">
+          <div id="excludedCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3"></div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="mt-8 border-t border-softBorder bg-card/70 py-6 px-4 text-center">
+    <p class="font-amiri text-xl font-bold text-emeraldCalm">خريطة الأنبياء الـ 25</p>
+    <p class="text-xs text-mutedInk mt-1">نسخة أولية قيد المراجعة العلمية النهائية من أهل الاختصاص قبل النشر العام</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER (DESKTOP) / BOTTOM SHEET (MOBILE) DRAWER       -->
+  <!-- ========================================================= -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 bg-ink/30 backdrop-blur-[1px] z-40 transition-opacity"></div>
+  <aside
+    id="detailDrawer"
+    class="is-closed fixed z-50 bg-card shadow-2xl flex flex-col
+           bottom-0 left-0 right-0 max-h-[86vh] rounded-t-3xl border-t border-softBorder
+           md:top-0 md:bottom-0 md:left-0 md:right-auto md:w-[440px] md:max-h-none md:rounded-t-none md:rounded-r-2xl md:border-t-0 md:border-r"
+    role="dialog"
+    aria-modal="true"
+    aria-label="تفاصيل النبي"
+  >
+    <!-- Mobile drag indicator -->
+    <div class="md:hidden pt-2.5 pb-1 flex justify-center">
+      <div class="w-10 h-1 rounded-full bg-softBorder"></div>
+    </div>
+
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-softBorder flex items-start justify-between gap-3 bg-paper/70 md:rounded-tr-2xl">
+      <div id="drawerHeaderContent" class="space-y-1"></div>
+      <button
+        id="closeDrawerBtn"
+        type="button"
+        class="w-8 h-8 rounded-xl bg-card border border-softBorder hover:border-emeraldCalm text-mutedInk hover:text-emeraldCalm flex items-center justify-center text-sm font-bold transition shrink-0"
+        title="إغلاق (Esc)"
+        aria-label="إغلاق"
+      >✕</button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div id="drawerBody" class="flex-1 overflow-y-auto px-5 py-4 space-y-5"></div>
+
+    <!-- Drawer Footer -->
+    <div class="px-5 py-3 border-t border-softBorder bg-paper/60 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button
+          id="prevProphetBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-card border border-softBorder hover:border-emeraldCalm text-xs font-semibold text-emeraldCalm transition"
+        >→ السابق</button>
+        <button
+          id="nextProphetBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-card border border-softBorder hover:border-emeraldCalm text-xs font-semibold text-emeraldCalm transition"
+        >التالي ←</button>
+      </div>
+      <button
+        id="copySummaryBtn"
+        type="button"
+        class="px-3.5 py-2 rounded-xl bg-emeraldLight border border-emeraldCalm/25 hover:bg-emeraldCalm hover:text-white text-xs font-semibold text-emeraldCalm transition flex items-center gap-1.5"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+        </svg>
+        <span>نسخ ملخص النبي</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Inline Disagreement / Tooltip Popover Modal -->
+  <div id="qModalBackdrop" class="hidden fixed inset-0 bg-ink/25 z-50 flex items-center justify-center p-4">
+    <div class="bg-card rounded-2xl border border-softBorder shadow-2xl max-w-md w-full p-5 space-y-3" role="dialog" aria-modal="true">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="q-badge pointer-events-none">?</span>
+          <h3 id="qModalTitle" class="text-sm sm:text-base font-bold text-ink"></h3>
+        </div>
+        <button id="qModalClose" type="button" class="text-mutedInk hover:text-ink font-bold text-sm px-1">✕</button>
+      </div>
+      <p id="qModalBody" class="text-xs sm:text-sm text-mutedInk leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastBox"
+    class="pointer-events-none opacity-0 translate-y-2 fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-emeraldCalm text-white text-xs sm:text-sm font-medium shadow-lg"
+  >تم النسخ</div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & VERIFIED DATA                         -->
+  <!-- ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. HELPER: Strip Arabic Diacritics (Smart Search & Mode)
+       --------------------------------------------------------- */
+    const DIACRITICS_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+
+    function stripDiacritics(text) {
+      return text ? String(text).replace(DIACRITICS_RE, '') : '';
+    }
+
+    function normalizeForSearch(text) {
+      return stripDiacritics(text)
+        .toLowerCase()
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .trim();
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ---------------------------------------------------------
+       2. CLEAN VERIFIED DATA (ONLY THE 7 APPROVED SOURCES)
+       --------------------------------------------------------- */
+    const APPROVED_SOURCES = [
+      { title: 'القرآن الكريم (المصحف الشريف)', note: 'المصدر الأول والفيصل القطعي.' },
+      { title: 'صحيح البخاري', note: 'ولا سيما كتاب أحاديث الأنبياء وكتاب المناقب.' },
+      { title: 'صحيح مسلم', note: 'ولا سيما كتاب الإيمان وكتاب الفضائل (يُنصح بتوحيد طبعة مرجعية عند النشر لاختلاف الترقيم بين الطبعات).' },
+      { title: 'تفسير القرآن العظيم', note: 'للحافظ ابن كثير.' },
+      { title: 'البداية والنهاية (قسم قصص الأنبياء)', note: 'للحافظ ابن كثير.' },
+      { title: 'فتح الباري بشرح صحيح البخاري', note: 'للحافظ ابن حجر العسقلاني.' },
+      { title: 'الفصول في سيرة الرسول', note: 'لابن كثير.' },
+    ];
+
+    const EXCLUDED_CHARACTERS = [
+      { name: 'لقمان', reason: 'الجمهور على أنه حكيم صالح لا نبي.' },
+      { name: 'الخضر وعزير', reason: 'في نبوتهما خلاف بين أهل العلم، والخضر لم يُصرّح باسمه في القرآن بل في الصحيحين.' },
+      { name: 'يوشع بن نون', reason: 'ثبتت نبوته في السنة الصحيحة لكن لم يُذكر باسمه في القرآن الكريم.' },
+    ];
+
+    const HADITHS = {
+      shafaa: {
+        title: 'حديث الشفاعة',
+        text: 'حديث الشفاعة في الصحيحين: وفيه بيان مكانة آدَمَ أبي البشر، ونُوحٍ أول الرسل إلى أهل الأرض.',
+        source: 'صحيح البخاري وصحيح مسلم'
+      },
+      isra_idris: {
+        title: 'حديث الإسراء والمعراج',
+        text: 'لقاء النبي ﷺ بالأنبياء في السماوات، ومنهم إِدْرِيسُ عليه السلام.',
+        source: 'صحيح البخاري وصحيح مسلم'
+      },
+      isra_cousins: {
+        title: 'حديث الإسراء والمعراج (ابنا الخالة)',
+        text: 'لقاء النبي ﷺ بابنَي الخالة يَحْيَىٰ وعِيسَىٰ عليهما السلام.',
+        source: 'صحيح البخاري وصحيح مسلم'
+      },
+      bani_israil: {
+        title: 'تتابع أنبياء بني إسرائيل',
+        text: '«كَانَتْ بَنُو إِسْرَائِيلَ تَسُوسُهُمُ الْأَنْبِيَاءُ، كُلَّمَا هَلَكَ نَبِيٌّ خَلَفَهُ نَبِيٌّ، وَإِنَّهُ لَا نَبِيَّ بَعْدِي، وَسَيَكُونُ خُلَفَاءُ فَيَكْثُرُونَ»',
+        source: 'صحيح البخاري (كتاب أحاديث الأنبياء، باب ما ذكر عن بني إسرائيل، ح 3455)؛ صحيح مسلم (كتاب الإمارة، باب وجوب الوفاء ببيعة الخلفاء الأول فالأول).'
+      },
+      isa_descent: {
+        title: 'نزول عِيسَىٰ ابن مريم آخر الزمان',
+        text: '«وَالَّذِي نَفْسِي بِيَدِهِ، لَيُوشِكَنَّ أَنْ يَنْزِلَ فِيكُمُ ابْنُ مَرْيَمَ حَكَمًا مُقْسِطًا، فَيَكْسِرَ الصَّلِيبَ، وَيَقْتُلَ الْخِنْزِيرَ، وَيَضَعَ الْجِزْيَةَ، وَيَفِيضَ الْمَالُ حَتَّى لَا يَقْبَلَهُ أَحَدٌ»',
+        source: 'صحيح البخاري (كتاب البيوع، باب قتل الخنزير، ح 2222)؛ صحيح مسلم (كتاب الإيمان، باب نزول عيسى ابن مريم).'
+      },
+      no_prophet_between: {
+        title: 'لا نبي بينه وبين عِيسَىٰ',
+        text: 'ثبت في الحديث الصحيح قول النبي ﷺ عن عيسى ابن مريم عليه السلام: «لَيْسَ بَيْنِي وَبَيْنَهُ نَبِيٌّ».',
+        source: 'صحيح البخاري (كتاب أحاديث الأنبياء، باب {واذكر في الكتاب مريم}).'
+      },
+      seal_brick: {
+        title: 'ختم النبوة (حديث اللبنة)',
+        text: '«إِنَّ مَثَلِي وَمَثَلَ الْأَنْبِيَاءِ مِنْ قَبْلِي كَمَثَلِ رَجُلٍ بَنَى بَيْتًا فَأَحْسَنَهُ وَأَجْمَلَهُ إِلَّا مَوْضِعَ لَبِنَةٍ مِنْ زَاوِيَةٍ... فَأَنَا اللَّبِنَةُ وَأَنَا خَاتِمُ النَّبِيِّينَ»',
+        source: 'صحيح البخاري (كتاب المناقب، باب خاتم النبيين ﷺ، ح 3535)؛ صحيح مسلم (كتاب الفضائل، باب ذكر كونه ﷺ خاتم النبيين).'
+      },
+      kinanah: {
+        title: 'اصطفاء كنانة من ولد إِسْمَاعِيلَ',
+        text: '«إِنَّ اللَّهَ اصْطَفَى كِنَانَةَ مِنْ وَلَدِ إِسْمَاعِيلَ، وَاصْطَفَى قُرَيْشًا مِنْ كِنَانَةَ، وَاصْطَفَى مِنْ قُرَيْشٍ بَنِي هَاشِمٍ، وَاصْطَفَانِي مِنْ بَنِي هَاشِمٍ»',
+        source: 'صحيح مسلم (كتاب الفضائل، باب فضل نسب النبي ﷺ).'
+      },
+      yunus_matta: {
+        title: 'نسب يُونُسَ بن متّى',
+        text: '«لَا يَنْبَغِي لِعَبْدٍ أَنْ يَقُولَ: أَنَا خَيْرٌ مِنْ يُونُسَ بْنِ مَتَّى»',
+        source: 'صحيح البخاري (كتاب أحاديث الأنبياء، ح 3395)؛ صحيح مسلم (كتاب الفضائل، باب في ذكر يونس عليه السلام).'
+      },
+      ibrahim_khitan: {
+        title: 'فضيلة إِبْرَاهِيمَ عليه السلام',
+        text: 'حديث اختتان إبراهيم عليه السلام وهو ابن ثمانين سنة بالقدوم.',
+        source: 'صحيح البخاري (ح 3107)؛ صحيح مسلم (كتاب الفضائل، باب من فضائل إبراهيم الخليل).'
+      },
+    };
+
+    const PROPHETS = [
+      {
+        id: 'adam', order: 1, name: 'آدَمُ', nameEn: 'Adam', honorific: 'عليه السلام',
+        station: 1, ululAzm: false, alAnam: false, ibrahimHouse: false,
+        shortTag: 'أبو البشر',
+        summary: 'أول البشر وأول الأنبياء عليهم السلام، خلقه الله بيده وأسكنه الجنة ثم أهبطه إلى الأرض ليعمرها بالخير والتوحيد.',
+        epithets: ['أبو البشر'],
+        disambiguation: null,
+        refs: ['آل عمران 3:33', 'البقرة 2:30–37', 'صحيح البخاري وصحيح مسلم (حديث الشفاعة)'],
+        hadithIds: ['shafaa'],
+        relations: [
+          { target: 'nuh', label: 'أول الرسل، من ذريته', type: 'solid' },
+          { target: 'idris', label: 'المشهور أنه قبل نوح ومن ذرية شيث', type: 'dashed', detail: 'فيه خلاف: المشهور عند أهل العلم أنه قبل نوح ومن ذرية شيث، ولا يوجد نص صريح يحدد الفاصل الزمني.' }
+        ]
+      },
+      {
+        id: 'idris', order: 2, name: 'إِدْرِيسُ', nameEn: 'Idris', honorific: 'عليه السلام',
+        station: 1, ululAzm: false, alAnam: false, ibrahimHouse: false,
+        shortTag: 'النبي الصدّيق',
+        summary: 'نبي كريم وصفه الله في القرآن بالصديق ورفعه مكاناً عليّاً، والتقى به النبي ﷺ في السماء ليلة الإسراء والمعراج.',
+        epithets: ['النبي الصدّيق'],
+        disambiguation: 'فيه خلاف: المشهور أنه قبل نوح ومن ذرية شيث، ولا نص صريح يحدد الفاصل الزمني أو عدد الأجيال بدقة.',
+        refs: ['مريم 19:56–57', 'الأنبياء 21:85', 'صحيح البخاري وصحيح مسلم (حديث الإسراء والمعراج)'],
+        hadithIds: ['isra_idris'],
+        relations: [
+          { target: 'adam', label: 'من ذريته (الترتيب الدقيق فيه خلاف)', type: 'dashed', detail: 'المشهور أنه بين آدم ونوح ومن ذرية شيث، ولا نص صريح يحسم ترتيبه الدقيق.' }
+        ]
+      },
+      {
+        id: 'nuh', order: 3, name: 'نُوحٌ', nameEn: 'Nuh (Noah)', honorific: 'عليه السلام',
+        station: 1, ululAzm: true, alAnam: true, ibrahimHouse: false,
+        shortTag: 'أول الرسل',
+        summary: 'أول رسول أرسله الله إلى أهل الأرض بعد أن ظهر الشرك، دعا قومه سنوات طويلة وصنع السفينة بأمر الله فنجّاه والمؤمنين.',
+        epithets: ['أول الرسل', 'من أولي العزم'],
+        disambiguation: null,
+        refs: ['سورة نوح', 'الأنعام 6:84', 'الصافات 37:77', 'الأحزاب 33:7', 'الشورى 42:13', 'صحيح البخاري وصحيح مسلم (حديث الشفاعة)'],
+        hadithIds: ['shafaa'],
+        relations: [
+          { target: 'adam', label: 'من ذريته', type: 'solid' },
+          { target: 'hud', label: 'جاء بعد قومه', type: 'solid' },
+          { target: 'ibrahim', label: 'من شيعته وذريته', type: 'solid' }
+        ]
+      },
+      {
+        id: 'hud', order: 4, name: 'هُودٌ', nameEn: 'Hud', honorific: 'عليه السلام',
+        station: 1, ululAzm: false, alAnam: false, ibrahimHouse: false,
+        shortTag: 'قوم عاد',
+        summary: 'نبي عربي أرسله الله إلى قوم عاد بالأحقاف بعد قوم نوح، يدعوهم إلى عبادة الله وحده وترك الكبر والظلم.',
+        epithets: ['أخو عاد'],
+        disambiguation: null,
+        refs: ['الأعراف 7:65، 69', 'هود 11:50', 'الأحقاف 46:21'],
+        hadithIds: [],
+        relations: [
+          { target: 'nuh', label: 'جاء بعد قومه', type: 'solid' },
+          { target: 'salih', label: 'جاء بعد عاد', type: 'solid' }
+        ]
+      },
+      {
+        id: 'salih', order: 5, name: 'صَالِحٌ', nameEn: 'Salih', honorific: 'عليه السلام',
+        station: 1, ululAzm: false, alAnam: false, ibrahimHouse: false,
+        shortTag: 'قوم ثمود',
+        summary: 'نبي عربي أُرسل إلى قوم ثمود بعد عاد، وجعل الله له الناقة آية واضحة لهم، فنجّاه الله والذين آمنوا معه.',
+        epithets: ['أخو ثمود'],
+        disambiguation: null,
+        refs: ['الأعراف 7:73–74', 'هود 11:61'],
+        hadithIds: [],
+        relations: [
+          { target: 'hud', label: 'جاء بعد عاد', type: 'solid' }
+        ]
+      },
+      {
+        id: 'ibrahim', order: 6, name: 'إِبْرَاهِيمُ', nameEn: 'Ibrahim (Abraham)', honorific: 'عليه السلام',
+        station: 2, ululAzm: true, alAnam: true, ibrahimHouse: true,
+        shortTag: 'خليل الله',
+        summary: 'إمام الحنفاء وخليل الله، منه تفرّع فرعان عظيمان للنبوة: فرع إسماعيل (ومنه محمد ﷺ) وفرع إسحاق (ومنه أنبياء بني إسرائيل).',
+        epithets: ['خليل الله', 'من أولي العزم'],
+        disambiguation: null,
+        refs: ['النساء 4:125', 'الأنعام 6:74، 83', 'الصافات 37:83', 'الأحزاب 33:7', 'الشورى 42:13', 'صحيح البخاري (ح 3107)؛ صحيح مسلم (كتاب الفضائل)'],
+        hadithIds: ['ibrahim_khitan'],
+        relations: [
+          { target: 'nuh', label: 'من شيعته', type: 'solid' },
+          { target: 'lut', label: 'عاصره وآمن به', type: 'solid' },
+          { target: 'lut', label: 'ابن الأخ (فيه خلاف في النص الصريح)', type: 'dashed', detail: 'فيه خلاف: كونه ابن أخي إبراهيم مشهور في التفسير والتاريخ لا بنص صريح في القرآن.' },
+          { target: 'ismail', label: 'أب ← ابن (من هاجر)', type: 'solid' },
+          { target: 'ishaq', label: 'أب ← ابن (من سارة)', type: 'solid' }
+        ]
+      },
+      {
+        id: 'lut', order: 7, name: 'لُوطٌ', nameEn: 'Lut (Lot)', honorific: 'عليه السلام',
+        station: 2, ululAzm: false, alAnam: true, ibrahimHouse: true,
+        shortTag: 'عاصر إبراهيم',
+        summary: 'نبي كريم آمن بإبراهيم عليه السلام وهاجر معه، ثم أُرسل إلى قرى قومه ليدعوهم إلى العفة وترك الفواحش.',
+        epithets: [],
+        disambiguation: 'فيه خلاف: كونه ابن أخي إبراهيم مشهور في التفسير والتاريخ لا بنص صريح في القرآن الكريم، لكن المعاصرة والإيمان به ثابتان بالقرآن.',
+        refs: ['الأنعام 6:86', 'العنكبوت 29:26', 'هود 11:70–81'],
+        hadithIds: [],
+        relations: [
+          { target: 'ibrahim', label: 'عاصره وآمن به', type: 'solid' },
+          { target: 'ibrahim', label: 'قيل: ابن أخيه (مشهور تاريخياً)', type: 'dashed', detail: 'كونه ابن أخي إبراهيم مشهور في التفسير والتاريخ لا بنص صريح في القرآن.' },
+          { target: 'shuayb', label: 'جاء بعد قوم لوط', type: 'solid' }
+        ]
+      },
+      {
+        id: 'shuayb', order: 8, name: 'شُعَيْبٌ', nameEn: "Shu'ayb", honorific: 'عليه السلام',
+        station: 2, ululAzm: false, alAnam: false, ibrahimHouse: false,
+        shortTag: 'نبي مدين',
+        summary: 'نبي أُرسل إلى أهل مدين بعد قوم لوط، دعا قومه إلى عبادة الله وإيفاء الكيل والميزان بالعدل.',
+        epithets: ['خطيب الأنبياء (وصف مشهور عند المفسرين)'],
+        disambiguation: 'انتبه: يكثر الخلط حول «شيخ مدين» (والد زوجة موسى في سورة القصص 28:23–28)؛ القرآن لم يُسمِّه، فقال بعض السلف إنه شعيب، ورجّح آخرون (منهم ابن كثير) أنه رجل صالح من قومه أو ذريته وليس شعيباً نفسه.',
+        refs: ['الأعراف 7:85', 'هود 11:84، 89', 'الشعراء 26:176–177', 'القصص 28:23–28', 'تفسير القرآن العظيم لابن كثير'],
+        hadithIds: [],
+        relations: [
+          { target: 'lut', label: 'جاء بعد قومه', type: 'solid' },
+          { target: 'musa', label: 'قيل: هو شيخ مدين (فيه خلاف)', type: 'dashed', detail: 'لم يُسمِّ القرآن والد زوجة موسى؛ اختلف العلماء هل هو شعيب نفسه أم رجل صالح من أهل مدين.' }
+        ]
+      },
+      {
+        id: 'ismail', order: 9, name: 'إِسْمَاعِيلُ', nameEn: 'Ismail (Ishmael)', honorific: 'عليه السلام',
+        station: 2, ululAzm: false, alAnam: true, ibrahimHouse: true,
+        shortTag: 'ابن إبراهيم من هاجر',
+        summary: 'الابن البكر لإبراهيم عليه السلام من هاجر، شارك أباه في رفع قواعد البيت الحرام بمكة، ومن نسله جاء النبي ﷺ.',
+        epithets: ['الذبيح (على الراجح عند جمهور العلماء)'],
+        disambiguation: null,
+        refs: ['إبراهيم 14:39', 'الأنعام 6:86', 'صحيح البخاري (قصة إبراهيم وهاجر)', 'صحيح مسلم (كتاب الفضائل — اصطفاء كنانة)'],
+        hadithIds: ['kinanah'],
+        relations: [
+          { target: 'ibrahim', label: 'ابنه (من هاجر)', type: 'solid' },
+          { target: 'muhammad', label: 'من نسله (أصل الانتساب ثابت)', type: 'solid' }
+        ]
+      },
+      {
+        id: 'ishaq', order: 10, name: 'إِسْحَاقُ', nameEn: 'Ishaq (Isaac)', honorific: 'عليه السلام',
+        station: 2, ululAzm: false, alAnam: true, ibrahimHouse: true,
+        shortTag: 'ابن إبراهيم من سارة',
+        summary: 'ابن إبراهيم عليه السلام من سارة، بشّرت الملائكة به إبراهيم وهو كبير، ومن ذريته يعقوب ثم أنبياء بني إسرائيل.',
+        epithets: [],
+        disambiguation: null,
+        refs: ['هود 11:71', 'إبراهيم 14:39', 'الصافات 37:112', 'الأنعام 6:84'],
+        hadithIds: [],
+        relations: [
+          { target: 'ibrahim', label: 'ابنه (من سارة)', type: 'solid' },
+          { target: 'yaqub', label: 'ابنه', type: 'solid' }
+        ]
+      },
+      {
+        id: 'yaqub', order: 11, name: 'يَعْقُوبُ', nameEn: 'Yaqub (Jacob)', honorific: 'عليه السلام',
+        station: 2, ululAzm: false, alAnam: true, ibrahimHouse: true,
+        shortTag: 'إسرائيل',
+        summary: 'ابن إسحاق بن إبراهيم، وأبو الأسباط الاثني عشر الذين تفرّع منهم بنو إسرائيل، وهو والد النبي يوسف عليه السلام.',
+        epithets: ['إسرائيل'],
+        disambiguation: 'انتبه: «إسرائيل» هو اسم النبي يعقوب عليه السلام نفسه، وإليه يُنسب بنو إسرائيل (الأسباط).',
+        refs: ['هود 11:71', 'آل عمران 3:93', 'مريم 19:58', 'الأنعام 6:84'],
+        hadithIds: [],
+        relations: [
+          { target: 'ishaq', label: 'ابنه', type: 'solid' },
+          { target: 'yusuf', label: 'ابنه', type: 'solid' },
+          { target: 'musa', label: 'تمتد ذريته إلى أنبياء بني إسرائيل', type: 'solid' }
+        ]
+      },
+      {
+        id: 'yusuf', order: 12, name: 'يُوسُفُ', nameEn: 'Yusuf (Joseph)', honorific: 'عليه السلام',
+        station: 2, ululAzm: false, alAnam: true, ibrahimHouse: true,
+        shortTag: 'ابن يعقوب',
+        summary: 'النبي الكريم ابن الكريم ابن الكريم ابن الكريم، علّمه الله تأويل الأحاديث ومكّن له في مصر، وجمع شمل أهله بالعفو والصبر.',
+        epithets: ['الكريم ابن الكريم'],
+        disambiguation: null,
+        refs: ['يوسف 12:6، 38', 'الأنعام 6:84', 'صحيح البخاري (كتاب أحاديث الأنبياء)'],
+        hadithIds: [],
+        relations: [
+          { target: 'yaqub', label: 'ابنه', type: 'solid' }
+        ]
+      },
+      {
+        id: 'musa', order: 13, name: 'مُوسَىٰ', nameEn: 'Musa (Moses)', honorific: 'عليه السلام',
+        station: 3, ululAzm: true, alAnam: true, ibrahimHouse: false,
+        shortTag: 'كليم الله',
+        summary: 'كليم الله ومن أولي العزم، أرسله الله إلى فرعون لينقذ بني إسرائيل، وأنزل عليه التوراة، وعضده بأخيه هارون.',
+        epithets: ['كليم الله', 'موسى بن عمران', 'من أولي العزم'],
+        disambiguation: 'انتبه: «عمران» والد موسى وهارون غير «عمران» والد مريم أم عيسى؛ بينهما قرون طويلة! الأول ثابت في الحديث الصحيح، والثاني مذكور في القرآن (آل عمران 3:35؛ التحريم 66:12).',
+        refs: ['طه 20:29–30', 'مريم 19:53', 'القصص 28:34', 'الأحزاب 33:7', 'الشورى 42:13', 'صحيح البخاري وصحيح مسلم (حديث الإسراء)'],
+        hadithIds: ['bani_israil'],
+        relations: [
+          { target: 'yaqub', label: 'من ذريته (بني إسرائيل)', type: 'solid' },
+          { target: 'harun', label: 'أخوان ومعاصران', type: 'solid' },
+          { target: 'shuayb', label: 'مسألة شيخ مدين (فيه خلاف)', type: 'dashed', detail: 'لم يُسمِّ القرآن والد زوجة موسى؛ قيل إنه شعيب وقيل رجل صالح من أهل مدين.' },
+          { target: 'dawud', label: 'جاء بعده (وبعد طالوت)', type: 'solid' }
+        ]
+      },
+      {
+        id: 'harun', order: 14, name: 'هَارُونُ', nameEn: 'Harun (Aaron)', honorific: 'عليه السلام',
+        station: 3, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'أخو موسى',
+        summary: 'أخو موسى عليه السلام وشريكه في الرسالة إلى فرعون، دعا موسى ربه أن يشركه في أمره فاستجاب الله له.',
+        epithets: ['أخو موسى ووزيره'],
+        disambiguation: null,
+        refs: ['مريم 19:53', 'طه 20:29–32', 'القصص 28:34–35', 'الأنعام 6:84'],
+        hadithIds: [],
+        relations: [
+          { target: 'musa', label: 'أخوان ومعاصران', type: 'solid' },
+          { target: 'ilyas', label: 'مروي تاريخياً أنه من ذريته', type: 'dashed', detail: 'كون إلياس من ذرية هارون مرويّ تاريخياً لا بنص صريح.' }
+        ]
+      },
+      {
+        id: 'dawud', order: 15, name: 'دَاوُدُ', nameEn: 'Dawud (David)', honorific: 'عليه السلام',
+        station: 3, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'نبي وملك',
+        summary: 'جمع الله له بين النبوة والملك في بني إسرائيل بعد موسى وطالوت، وآتاه الزبور، وألان له الحديد.',
+        epithets: ['النبي الملك'],
+        disambiguation: null,
+        refs: ['البقرة 2:251', 'الأنعام 6:84', 'ص 38:17–26'],
+        hadithIds: ['bani_israil'],
+        relations: [
+          { target: 'musa', label: 'جاء بعده وطالوت', type: 'solid' },
+          { target: 'sulayman', label: 'ابنه', type: 'solid' }
+        ]
+      },
+      {
+        id: 'sulayman', order: 16, name: 'سُلَيْمَانُ', nameEn: 'Sulayman (Solomon)', honorific: 'عليه السلام',
+        station: 3, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'ابن داود',
+        summary: 'ابن داود ووارث نبوته وملكه، علّمه الله منطق الطير وسخّر له الريح والجن، وكان شاكراً لنعم ربه.',
+        epithets: ['النبي الملك'],
+        disambiguation: null,
+        refs: ['النمل 27:16', 'ص 38:30', 'الأنعام 6:84'],
+        hadithIds: [],
+        relations: [
+          { target: 'dawud', label: 'ابنه', type: 'solid' }
+        ]
+      },
+      {
+        id: 'zakariyya', order: 17, name: 'زَكَرِيَّا', nameEn: 'Zakariyya (Zechariah)', honorific: 'عليه السلام',
+        station: 3, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'والد يحيى',
+        summary: 'نبي من أنبياء بني إسرائيل كفل مريم بنت عمران، ودعا ربه في كبره أن يرزقه ولداً صالحاً فبشّره الله بيحيى.',
+        epithets: [],
+        disambiguation: null,
+        refs: ['آل عمران 3:37–41', 'مريم 19:2–11', 'الأنعام 6:85', 'الأنبياء 21:89–90'],
+        hadithIds: ['bani_israil'],
+        relations: [
+          { target: 'yahya', label: 'ابنه', type: 'solid' }
+        ]
+      },
+      {
+        id: 'yahya', order: 18, name: 'يَحْيَىٰ', nameEn: 'Yahya (John)', honorific: 'عليه السلام',
+        station: 3, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'ابن زكريا',
+        summary: 'ابن زكريا عليه السلام، آتاه الله الحكم صبيّاً، وكان عابداً بارّاً، وعاصر ابن خالته عيسى عليه السلام.',
+        epithets: [],
+        disambiguation: null,
+        refs: ['آل عمران 3:39', 'مريم 19:7–15', 'الأنعام 6:85', 'صحيح البخاري وصحيح مسلم (حديث الإسراء — ابنا الخالة)'],
+        hadithIds: ['isra_cousins'],
+        relations: [
+          { target: 'zakariyya', label: 'ابنه', type: 'solid' },
+          { target: 'isa', label: 'ابنا خالة ومعاصران', type: 'solid' }
+        ]
+      },
+      {
+        id: 'isa', order: 19, name: 'عِيسَىٰ', nameEn: 'Isa (Jesus)', honorific: 'عليه السلام',
+        station: 3, ululAzm: true, alAnam: true, ibrahimHouse: false,
+        shortTag: 'المسيح ابن مريم',
+        summary: 'آخر أنبياء بني إسرائيل ومن أولي العزم، خلقه الله من مريم بلا أب، وأنزل عليه الإنجيل، وبشّر برسول يأتي من بعده اسمه أحمد (مُحَمَّد ﷺ).',
+        epithets: ['المسيح', 'عيسى ابن مريم', 'من أولي العزم'],
+        disambiguation: null,
+        refs: ['آل عمران 3:45–59', 'الأنعام 6:85', 'الصف 61:6', 'الأحزاب 33:7', 'الشورى 42:13', 'صحيح البخاري (ح 2222)؛ صحيح مسلم (كتاب الإيمان)'],
+        hadithIds: ['bani_israil', 'isa_descent', 'no_prophet_between'],
+        relations: [
+          { target: 'yahya', label: 'ابنا خالة ومعاصران', type: 'solid' },
+          { target: 'muhammad', label: 'لا نبي بينهما — وبشّر بمحمد ﷺ', type: 'solid' }
+        ]
+      },
+      {
+        id: 'ayyub', order: 20, name: 'أَيُّوبُ', nameEn: 'Ayyub (Job)', honorific: 'عليه السلام',
+        station: 4, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'مضرب المثل في الصبر',
+        summary: 'نبي كريم ابتلاه الله في صحته وماله وأهله فصبر صبراً جميلاً، ثم شفاه الله وأخلف له خيراً كثيراً.',
+        epithets: [],
+        disambiguation: null,
+        refs: ['الأنعام 6:84', 'الأنبياء 21:83–84', 'ص 38:41–44'],
+        hadithIds: [],
+        relations: []
+      },
+      {
+        id: 'dhul_kifl', order: 21, name: 'ذُو الكِفْلِ', nameEn: 'Dhul-Kifl', honorific: 'عليه السلام',
+        station: 4, ululAzm: false, alAnam: false, ibrahimHouse: false,
+        shortTag: 'لقب لا اسم',
+        summary: 'وصفه الله في القرآن بأنه من الصابرين والأخيار، ولم يُفصَّل زمانه أو نسبه في نص صريح.',
+        epithets: ['ذو الكفل (لقب)'],
+        disambiguation: 'انتبه: «ذو الكفل» لقب لا اسم، وقد اختلف العلماء في اسمه وزمانه ونبوته، والجمهور على إثبات نبوته مع الإشارة لوجود خلاف قديم فيها.',
+        refs: ['الأنبياء 21:85', 'ص 38:48'],
+        hadithIds: [],
+        relations: []
+      },
+      {
+        id: 'ilyas', order: 22, name: 'إِلْيَاسُ', nameEn: 'Ilyas (Elijah)', honorific: 'عليه السلام',
+        station: 4, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'من المرسلين',
+        summary: 'نبي من المرسلين أثنى الله عليه في القرآن الكريم، دعا قومه إلى عبادة الله وحده وترك ما يعبدونه من دونه.',
+        epithets: [],
+        disambiguation: 'فيه خلاف: مرويّ تاريخياً أنه من ذرية هارون عليه السلام، لكن لا يوجد نص صريح يثبت ذلك.',
+        refs: ['الأنعام 6:85', 'الصافات 37:123'],
+        hadithIds: [],
+        relations: [
+          { target: 'harun', label: 'مروي تاريخياً أنه من ذريته', type: 'dashed', detail: 'مروي تاريخياً أنه من ذرية هارون لا بنص صريح.' },
+          { target: 'al_yasa', label: 'قيل: اليسع خليفته أو قريبه', type: 'dashed', detail: 'المشهور في التفسير والتاريخ أن اليسع خليفة إلياس أو قريبه، ولا نص صريح.' }
+        ]
+      },
+      {
+        id: 'al_yasa', order: 23, name: 'اليَسَعُ', nameEn: 'Al-Yasa (Elisha)', honorific: 'عليه السلام',
+        station: 4, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'من الأخيار',
+        summary: 'نبي كريم فضّله الله على العالمين وذكره في القرآن الكريم مع الأخيار والأنبياء الصالحين.',
+        epithets: [],
+        disambiguation: 'فيه خلاف: المشهور في التفسير والتاريخ أنه خليفة إلياس أو قريبه، لكن لا يوجد نص صريح يحسم ذلك.',
+        refs: ['الأنعام 6:86', 'ص 38:48'],
+        hadithIds: [],
+        relations: [
+          { target: 'ilyas', label: 'المشهور أنه خليفته أو قريبه', type: 'dashed', detail: 'المشهور في التفسير والتاريخ أنه خليفة إلياس أو قريبه لا بنص صريح.' }
+        ]
+      },
+      {
+        id: 'yunus', order: 24, name: 'يُونُسُ', nameEn: 'Yunus (Jonah)', honorific: 'عليه السلام',
+        station: 4, ululAzm: false, alAnam: true, ibrahimHouse: false,
+        shortTag: 'ذو النون / صاحب الحوت',
+        summary: 'يونس بن متّى، التقمَه الحوت فسبّح الله في الظلمات فأنجاه الله، وآمن قومه أجمعون فكشف الله عنهم العذاب.',
+        epithets: ['ذو النون', 'صاحب الحوت', 'يونس بن متّى'],
+        disambiguation: null,
+        refs: ['الأنعام 6:86', 'يونس 10:98', 'الأنبياء 21:87', 'الصافات 37:139', 'القلم 68:48', 'صحيح البخاري (ح 3395)؛ صحيح مسلم (كتاب الفضائل)'],
+        hadithIds: ['yunus_matta'],
+        relations: []
+      },
+      {
+        id: 'muhammad', order: 25, name: 'مُحَمَّدٌ', nameEn: 'Muhammad', honorific: 'ﷺ',
+        station: 2, ululAzm: true, alAnam: false, ibrahimHouse: true,
+        shortTag: 'خاتم النبيين',
+        summary: 'خاتم الأنبياء والمرسلين ورحمة الله للعالمين، من ذرية إسماعيل بن إبراهيم، ولا نبي بينه وبين عيسى عليه السلام.',
+        epithets: ['خاتم النبيين', 'أحمد', 'أبو القاسم', 'من أولي العزم'],
+        disambiguation: 'انتبه: النسب من مُحَمَّدٍ ﷺ حتى «عدنان» متفق عليه بين أهل النسب والسيرة؛ أما ما فوق «عدنان» إلى إِسْمَاعِيلَ عليه السلام فمختلف في عدد أجياله وأسمائه ولا يُثبت بنقل قطعي، وإن كان أصل الانتساب لإسماعيل ثابتاً في صحيح مسلم.',
+        refs: ['آل عمران 3:144', 'الأحزاب 33:40', 'محمد 47:2', 'الفتح 48:29', 'صحيح البخاري (ح 3535)؛ صحيح مسلم (كتاب الفضائل)', 'الفصول في سيرة الرسول لابن كثير'],
+        hadithIds: ['seal_brick', 'kinanah', 'no_prophet_between'],
+        relations: [
+          { target: 'ismail', label: 'من نسله', type: 'solid' },
+          { target: 'isa', label: 'لا نبي بينهما — وبشّر به', type: 'solid' }
+        ]
+      }
+    ];
+
+    const prophetById = new Map(PROPHETS.map((p) => [p.id, p]));
+
+    /* ---------------------------------------------------------
+       3. UI STATE
+       --------------------------------------------------------- */
+    const state = {
+      mode: 'simple',          // 'simple' | 'details'
+      tashkeel: 'smart',       // 'smart' | 'full' | 'none'
+      showEnglish: false,      // default false for calm first glance
+      activeFilter: 'all',     // 'all' | 'ulul_azm' | 'al_anam' | 'ibrahim_house'
+      searchQuery: '',
+      selectedId: null,
+    };
+
+    function formatProphetName(p) {
+      return state.tashkeel === 'none' ? stripDiacritics(p.name) : p.name;
+    }
+
+    function matchesFilter(p) {
+      if (state.activeFilter === 'ulul_azm' && !p.ululAzm) return false;
+      if (state.activeFilter === 'al_anam' && !p.alAnam) return false;
+      if (state.activeFilter === 'ibrahim_house' && !p.ibrahimHouse) return false;
+
+      if (state.searchQuery.trim()) {
+        const q = normalizeForSearch(state.searchQuery);
+        const hay = [
+          p.name, p.nameEn, p.shortTag, ...(p.epithets || []), p.summary, p.disambiguation || ''
+        ].map(normalizeForSearch).join(' ');
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function getMatchSet() {
+      const s = new Set();
+      PROPHETS.forEach((p) => { if (matchesFilter(p)) s.add(p.id); });
+      return s;
+    }
+
+    /* ---------------------------------------------------------
+       4. RENDER REUSABLE PROPHET CARD
+       --------------------------------------------------------- */
+    function renderCard(id, opts = {}) {
+      const p = prophetById.get(id);
+      if (!p) return '';
+      const isDetails = state.mode === 'details';
+      const matchSet = getMatchSet();
+      const hasActiveSearchOrFilter = state.activeFilter !== 'all' || state.searchQuery.trim() !== '';
+      const isMatch = matchSet.has(id);
+      const isSelected = state.selectedId === id;
+
+      const classes = [
+        'prophet-card text-center px-3.5 py-3 w-full cursor-pointer relative flex flex-col items-center justify-center gap-0.5',
+        opts.hero ? 'is-hero py-4 px-5' : '',
+        opts.seal ? 'is-seal py-4 px-5' : '',
+        opts.compact ? 'py-2.5 px-3' : '',
+        hasActiveSearchOrFilter && !isMatch ? 'is-dimmed' : '',
+        hasActiveSearchOrFilter && isMatch ? 'is-highlighted' : '',
+        isSelected ? 'is-selected' : '',
+        opts.extraClass || ''
+      ].filter(Boolean).join(' ');
+
+      const nameSize = opts.hero || opts.seal ? 'text-2xl sm:text-[26px]' : 'text-xl sm:text-[22px]';
+      const showAlertBadge = isDetails && p.disambiguation;
+
+      return `
+        <button type="button" onclick="openDrawer('${p.id}')" class="${classes}" data-card-id="${p.id}">
+          ${showAlertBadge ? `<span class="absolute top-2 left-2 w-2.5 h-2.5 rounded-full bg-amberWarm ring-2 ring-amberLight" title="انتبه: معلومة يكثر الخلط فيها"></span>` : ''}
+          <div class="font-amiri font-bold ${nameSize} text-emeraldCalm leading-[1.45]">
+            ${escapeHtml(formatProphetName(p))}
+            <span class="text-xs sm:text-sm font-normal text-mutedInk mr-0.5">${escapeHtml(p.honorific)}</span>
+          </div>
+          ${state.showEnglish ? `<div class="text-[11px] font-medium text-mutedInk/90" dir="ltr">${escapeHtml(p.nameEn)}</div>` : ''}
+          ${p.shortTag ? `<div class="text-[11px] text-mutedInk mt-0.5">${escapeHtml(p.shortTag)}</div>` : ''}
+          ${isDetails && p.ululAzm ? `<span class="mt-1.5 inline-flex px-2 py-0.5 rounded-full bg-amberLight text-amberWarm border border-amberWarm/30 text-[10px] font-semibold">من أولي العزم</span>` : ''}
+        </button>
+      `;
+    }
+
+    function renderVerticalArrow(label, isDashed = false, qTitle = '', qBody = '') {
+      const qBtn = (isDashed && qBody)
+        ? `<button type="button" onclick="openQModal('${escapeHtml(qTitle)}', '${escapeHtml(qBody)}')" class="q-badge mr-1" title="اضغط للتوضيح">?</button>`
+        : '';
+      return `
+        <div class="flex flex-col items-center my-1">
+          <div class="connector-line-v h-5 ${isDashed ? 'is-dashed' : ''}"></div>
+          <div class="flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
+            isDashed
+              ? 'bg-[#F5F2EC] text-warmGray border border-dashed border-warmGray/50'
+              : 'bg-emeraldLight text-emeraldCalm border border-emeraldCalm/20'
+          }">
+            <span>${escapeHtml(label)}</span>${qBtn}
+          </div>
+          <div class="connector-line-v h-4 ${isDashed ? 'is-dashed' : ''}"></div>
+          <span class="-mt-1.5 text-xs ${isDashed ? 'text-warmGray' : 'text-emeraldCalm'}">▼</span>
+        </div>
+      `;
+    }
+
+    function renderHorizontalArrow(label, isDashed = false, qTitle = '', qBody = '') {
+      const qBtn = (isDashed && qBody)
+        ? `<button type="button" onclick="openQModal('${escapeHtml(qTitle)}', '${escapeHtml(qBody)}')" class="q-badge mr-1" title="اضغط للتوضيح">?</button>`
+        : '';
+      return `
+        <div class="flex flex-row md:flex-col items-center justify-center gap-1 py-1 md:py-0 md:px-1 shrink-0">
+          <div class="hidden md:block connector-line-h w-8 ${isDashed ? 'is-dashed' : ''}"></div>
+          <div class="flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-medium whitespace-nowrap ${
+            isDashed
+              ? 'bg-[#F5F2EC] text-warmGray border border-dashed border-warmGray/50'
+              : 'bg-emeraldLight text-emeraldCalm border border-emeraldCalm/20'
+          }">
+            <span>${escapeHtml(label)}</span>${qBtn}
+          </div>
+          <div class="hidden md:block connector-line-h w-8 ${isDashed ? 'is-dashed' : ''}"></div>
+        </div>
+      `;
+    }
+
+    /* ---------------------------------------------------------
+       5. RENDER COMPACT LEGEND
+       --------------------------------------------------------- */
+    function renderLegend() {
+      const isDetails = state.mode === 'details';
+      document.getElementById('compactLegend').innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0.5 bg-emeraldCalm rounded inline-block"></span>
+          <span class="font-medium text-emeraldCalm">ثابت بنص</span>
+        </div>
+        ${isDetails ? `
+          <div class="flex items-center gap-2">
+            <span class="w-6 border-t-2 border-dashed border-warmGray inline-block"></span>
+            <span class="font-medium text-warmGray">فيه خلاف</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="q-badge pointer-events-none !w-5 !h-5 !text-[10px]">?</span>
+            <span>اضغط للتوضيح</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amberWarm ring-2 ring-amberLight inline-block"></span>
+            <span>معلومة يكثر الخلط فيها</span>
+          </div>
+        ` : `
+          <span class="text-mutedInk/85">اضغط على أي نبي لعرض قصته المختصرة وعلاقاته</span>
+        `}
+      `;
+    }
+
+    /* ---------------------------------------------------------
+       6. RENDER 4 STATIONS
+       --------------------------------------------------------- */
+    function renderStations() {
+      const isDetails = state.mode === 'details';
+      const container = document.getElementById('stationsContainer');
+
+      /* Station 1: البداية والأقوام الأولى */
+      const station1 = `
+        <section class="bg-card rounded-2xl border border-softBorder p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-8 h-8 rounded-xl bg-emeraldCalm text-white text-sm font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-ink">البداية والأقوام الأولى</h2>
+              <p class="text-xs sm:text-sm text-mutedInk">بداية البشرية وأول الرسل إلى أهل الأرض</p>
+            </div>
+          </div>
+
+          <div class="max-w-md mx-auto flex flex-col items-center">
+            ${renderCard('adam')}
+            ${isDetails ? `
+              <div class="w-full my-2 p-3 rounded-2xl bg-[#F8F6F1] border border-dashed border-warmGray/50 flex flex-col items-center">
+                <div class="flex items-center gap-1.5 mb-2 text-[11px] font-medium text-warmGray">
+                  <span>المشهور أنه قبل نوح ومن ذرية شيث</span>
+                  <button type="button" onclick="openQModal('ترتيب إدريس عليه السلام', 'فيه خلاف: المشهور أنه قبل نوح ومن ذرية شيث، ولا نص صريح يحدد الفاصل الزمني بينه وبين آدم أو نوح.')" class="q-badge">?</button>
+                </div>
+                <div class="w-full max-w-[230px]">${renderCard('idris', { compact: true })}</div>
+              </div>
+            ` : ''}
+            ${renderVerticalArrow('أول الرسل، من ذريته')}
+            ${renderCard('nuh')}
+            ${renderVerticalArrow('جاء بعد قومه')}
+            ${renderCard('hud')}
+            ${renderVerticalArrow('جاء بعد عاد')}
+            ${renderCard('salih')}
+          </div>
+
+          ${!isDetails ? `
+            <div class="mt-6 pt-4 border-t border-softBorder/80">
+              <p class="text-xs text-mutedInk text-center mb-3">نبي مذكور في القرآن قبل تفصيل ترتيبه</p>
+              <div class="max-w-[220px] mx-auto">${renderCard('idris', { compact: true })}</div>
+            </div>
+          ` : ''}
+        </section>
+      `;
+
+      /* Station 2: بيت إبراهيم عليه السلام */
+      const station2 = `
+        <section id="station-2" class="bg-card rounded-2xl border border-softBorder p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-8 h-8 rounded-xl bg-emeraldCalm text-white text-sm font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-ink">بيت ${state.tashkeel === 'none' ? 'إبراهيم' : 'إِبْرَاهِيمَ'} عليه السلام</h2>
+              <p class="text-xs sm:text-sm text-mutedInk">أهم محطة تتفرع بوضوح إلى فرع إسماعيل وفرع إسحاق</p>
+            </div>
+          </div>
+
+          <!-- Ibrahim + Lut Top Row -->
+          <div class="max-w-3xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4">
+              <div class="w-full md:w-[270px] shrink-0">
+                ${renderCard('ibrahim', { hero: true })}
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                ${renderHorizontalArrow('عاصره وآمن به', false)}
+                ${isDetails ? `
+                  <div class="flex items-center gap-1 text-[10px] text-warmGray bg-[#F5F2EC] border border-dashed border-warmGray/50 px-2 py-0.5 rounded-full">
+                    <span>ابن الأخ</span>
+                    <button type="button" onclick="openQModal('قرابة لوط بإبراهيم', 'فيه خلاف: كونه ابن أخي إبراهيم مشهور في التفسير والتاريخ لا بنص صريح في القرآن.')" class="q-badge !w-4 !h-4 !text-[10px]">?</button>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="w-full md:w-[205px] shrink-0 flex flex-col items-center">
+                ${renderCard('lut', { compact: true })}
+                ${isDetails ? `
+                  ${renderVerticalArrow('جاء بعد قوم لوط')}
+                  <div class="w-full">
+                    ${renderCard('shuayb', { compact: true })}
+                    <div class="mt-1.5 flex items-center justify-center gap-1 text-[10px] text-amberWarm">
+                      <span>مسألة شيخ مدين</span>
+                      <button type="button" onclick="openQModal('مسألة شيخ مدين', 'القرآن لم يُسمِّ والد زوجة موسى في سورة القصص (28:23–28)؛ قال بعض السلف إنه شعيب، ورجّح آخرون (منهم ابن كثير) أنه رجل صالح من أهل مدين أو ذريته وليس شعيباً نفسه.')" class="q-badge !w-4 !h-4 !text-[10px]">?</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            ${!isDetails ? `
+              <div class="mt-5 pt-4 border-t border-softBorder/70">
+                <p class="text-xs text-mutedInk text-center mb-2.5">ومن الأنبياء العرب بعد لوط</p>
+                <div class="max-w-[220px] mx-auto">${renderCard('shuayb', { compact: true })}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Clear Branch Divider -->
+          <div class="my-6 flex items-center justify-center gap-3 text-xs text-mutedInk">
+            <span class="h-px flex-1 bg-softBorder max-w-[140px]"></span>
+            <span class="font-medium text-emeraldCalm">يتفرع من إبراهيم عليه السلام فرعان</span>
+            <span class="h-px flex-1 bg-softBorder max-w-[140px]"></span>
+          </div>
+
+          <!-- Two Parallel Branches (Right: Ismail, Left: Ishaq) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+            <!-- Branch 1 (Right in RTL): Ismail -->
+            <div class="rounded-2xl bg-emeraldLight/70 border border-emeraldCalm/20 p-4 sm:p-5 flex flex-col items-center">
+              <span class="px-3 py-1 rounded-full bg-card border border-emeraldCalm/25 text-xs font-bold text-emeraldCalm mb-4">فرع إِسْمَاعِيلَ</span>
+              <div class="w-full max-w-[250px] flex flex-col items-center">
+                ${renderCard('ismail')}
+                <div class="flex flex-col items-center my-2">
+                  <div class="connector-line-v h-10 sm:h-16"></div>
+                  <div class="px-3 py-0.5 rounded-full bg-card border border-emeraldCalm/30 text-[11px] font-semibold text-emeraldCalm">من نسله</div>
+                  <div class="connector-line-v h-10 sm:h-16"></div>
+                  <span class="-mt-1.5 text-xs text-emeraldCalm">▼</span>
+                </div>
+                <div id="muhammad-anchor" class="w-full">
+                  ${renderCard('muhammad', { seal: true })}
+                </div>
+                ${isDetails ? `
+                  <div class="mt-3 rounded-xl bg-amberLight border border-amberWarm/35 p-3 text-[11px] sm:text-xs text-[#6E4911] leading-relaxed text-center">
+                    <strong>انتبه:</strong> النسب متفق عليه إلى <strong>عدنان</strong>، أما ما فوق عدنان إلى إسماعيل فمختلف في عدد أجياله وأسمائه، مع ثبوت أصل الانتساب لإسماعيل في صحيح مسلم.
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Branch 2 (Left in RTL): Ishaq -->
+            <div class="rounded-2xl bg-[#FDF9F0] border border-[#E7DEC8] p-4 sm:p-5 flex flex-col items-center">
+              <span class="px-3 py-1 rounded-full bg-card border border-amberWarm/30 text-xs font-bold text-amberWarm mb-4">فرع إِسْحَاقَ</span>
+              <div class="w-full max-w-[250px] flex flex-col items-center">
+                ${renderCard('ishaq')}
+                ${renderVerticalArrow('ابنه')}
+                ${renderCard('yaqub')}
+                ${renderVerticalArrow('ابنه')}
+                ${renderCard('yusuf')}
+                <div class="mt-4">
+                  <a href="#station-3" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-emeraldCalm/25 text-xs font-semibold text-emeraldCalm hover:bg-emeraldLight transition">
+                    <span>تمتد ذريته إلى المحطة 3 ↓</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      /* Station 3: أنبياء بني إسرائيل */
+      const station3 = `
+        <section id="station-3" class="bg-card rounded-2xl border border-softBorder p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-xl bg-emeraldCalm text-white text-sm font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-ink">أنبياء بني إسرائيل</h2>
+              <p class="text-xs sm:text-sm text-mutedInk">من ذرية ${state.tashkeel === 'none' ? 'يعقوب' : 'يَعْقُوبَ'} «إسرائيل» عليه السلام</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-mutedInk bg-paper border border-softBorder rounded-xl px-4 py-2 mb-5 text-center">تتابع الأنبياء في بني إسرائيل حتى بُعث عِيسَىٰ عليه السلام آخر أنبيائهم</p>
+
+          <div class="max-w-3xl mx-auto flex flex-col items-center">
+            <!-- Musa & Harun -->
+            <div class="w-full flex flex-col md:flex-row items-center justify-center gap-2 md:gap-3">
+              <div class="w-full md:w-[235px]">${renderCard('musa')}</div>
+              ${renderHorizontalArrow('أخوان ومعاصران')}
+              <div class="w-full md:w-[215px]">${renderCard('harun')}</div>
+            </div>
+            ${isDetails ? `
+              <div class="mt-2 px-3 py-1 rounded-full bg-amberLight border border-amberWarm/30 text-[11px] text-amberWarm flex items-center gap-1.5">
+                <span>انتبه: «عمران» والد موسى غير «عمران» والد مريم</span>
+                <button type="button" onclick="openQModal('الفرق بين عمرانين', 'عمران والد موسى وهارون غير عمران والد مريم أم عيسى؛ بينهما قرون طويلة! الأول ثابت في الحديث الصحيح، والثاني مذكور في القرآن (آل عمران 3:35؛ التحريم 66:12).')" class="q-badge !w-4 !h-4 !text-[10px]">?</button>
+              </div>
+            ` : ''}
+
+            ${renderVerticalArrow('جاء بعد موسى وطالوت')}
+
+            <!-- Dawud & Sulayman -->
+            <div class="w-full flex flex-col md:flex-row items-center justify-center gap-2 md:gap-3">
+              <div class="w-full md:w-[215px]">${renderCard('dawud')}</div>
+              ${renderHorizontalArrow('ابنه')}
+              <div class="w-full md:w-[215px]">${renderCard('sulayman')}</div>
+            </div>
+
+            ${renderVerticalArrow('من أنبياء بني إسرائيل')}
+
+            <!-- Zakariyya -->
+            <div class="w-full max-w-[230px]">${renderCard('zakariyya')}</div>
+            ${renderVerticalArrow('ابنه')}
+
+            <!-- Yahya & Isa -->
+            <div class="w-full flex flex-col md:flex-row items-center justify-center gap-2 md:gap-3">
+              <div class="w-full md:w-[215px]">${renderCard('yahya')}</div>
+              ${renderHorizontalArrow('ابنا خالة ومعاصران')}
+              <div class="w-full md:w-[235px]">${renderCard('isa')}</div>
+            </div>
+
+            <!-- Final Link to Muhammad ﷺ -->
+            <div class="mt-5 w-full max-w-md">
+              <button
+                type="button"
+                onclick="openDrawer('muhammad')"
+                class="w-full py-2.5 px-4 rounded-2xl bg-emeraldLight border-2 border-emeraldCalm/35 hover:border-emeraldCalm text-emeraldCalm font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm"
+              >
+                <span>لا نبي بينهما — وبشّر بمُحَمَّدٍ ﷺ</span>
+                <span class="text-xs">←</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      /* Station 4: أنبياء لم يُحسم ترتيبهم بنص صريح */
+      const station4 = `
+        <section class="rounded-2xl border border-[#DFD8CC] bg-[#F5F2EC] p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-xl bg-warmGray text-white text-sm font-bold flex items-center justify-center shrink-0">4</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-ink">أنبياء لم يُحسم ترتيبهم بنص صريح</h2>
+              <p class="text-xs sm:text-sm text-mutedInk leading-relaxed">هؤلاء أنبياء ثابتون في القرآن الكريم، لكن لا يوجد نص صريح يحدد ترتيبهم الدقيق باليوم أو بالسنة مقارنة بغيرهم — لذلك وضعناهم هنا بدقة وأمانة بدل التخمين.</p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            ${['ayyub', 'dhul_kifl', 'ilyas', 'al_yasa', 'yunus'].map((id) => {
+              const p = prophetById.get(id);
+              const qHint = isDetails && p.disambiguation
+                ? `<div class="mt-1.5 flex justify-center"><button type="button" onclick="openQModal('${escapeHtml(formatProphetName(p))}', '${escapeHtml(p.disambiguation)}')" class="q-badge" title="اضغط للتوضيح">?</button></div>`
+                : '';
+              return `<div class="flex flex-col">${renderCard(id, { compact: true })}${qHint}</div>`;
+            }).join('')}
+          </div>
+        </section>
+      `;
+
+      container.innerHTML = station1 + station2 + station3 + station4;
+    }
+
+    /* ---------------------------------------------------------
+       7. RENDER DETAILS EXTRAS
+       --------------------------------------------------------- */
+    function renderExtras() {
+      const extra = document.getElementById('detailsExtraSections');
+      extra.classList.toggle('hidden', state.mode !== 'details');
+
+      document.getElementById('approvedSourcesList').innerHTML = APPROVED_SOURCES.map((s, idx) => `
+        <li class="flex items-start gap-2.5 p-3 rounded-xl bg-paper border border-softBorder">
+          <span class="w-6 h-6 rounded-lg bg-emeraldCalm text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <div>
+            <div class="font-semibold text-ink">${escapeHtml(s.title)}</div>
+            <div class="text-xs text-mutedInk mt-0.5">${escapeHtml(s.note)}</div>
+          </div>
+        </li>
+      `).join('');
+
+      document.getElementById('excludedCardsGrid').innerHTML = EXCLUDED_CHARACTERS.map((c) => `
+        <div class="p-4 rounded-xl bg-paper border border-softBorder space-y-1">
+          <h3 class="font-amiri text-lg font-bold text-emeraldCalm">${escapeHtml(c.name)}</h3>
+          <p class="text-xs sm:text-sm text-mutedInk leading-relaxed">${escapeHtml(c.reason)}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ---------------------------------------------------------
+       8. DETAIL DRAWER
+       --------------------------------------------------------- */
+    function openDrawer(id) {
+      const p = prophetById.get(id);
+      if (!p) return;
+      state.selectedId = id;
+      const isDetails = state.mode === 'details';
+
+      // Highlight selected card on page
+      document.querySelectorAll('.prophet-card').forEach((el) => {
+        el.classList.toggle('is-selected', el.getAttribute('data-card-id') === id);
+      });
+
+      document.getElementById('drawerHeaderContent').innerHTML = `
+        <div class="flex items-center gap-1.5 flex-wrap">
+          ${p.ululAzm ? `<span class="px-2 py-0.5 rounded-full bg-amberLight text-amberWarm border border-amberWarm/30 text-[10px] font-semibold">من أولي العزم</span>` : ''}
+          ${p.alAnam ? `<span class="px-2 py-0.5 rounded-full bg-emeraldLight text-emeraldCalm text-[10px] font-medium">من الـ 18 في سورة الأنعام</span>` : ''}
+        </div>
+        <h2 class="font-amiri text-3xl font-bold text-emeraldCalm leading-[1.45] pt-0.5">
+          ${escapeHtml(formatProphetName(p))}
+          <span class="text-base font-normal text-mutedInk mr-1">${escapeHtml(p.honorific)}</span>
+        </h2>
+        <p class="text-xs font-medium text-mutedInk" dir="ltr">${escapeHtml(p.nameEn)}</p>
+      `;
+
+      const solidRels = (p.relations || []).filter((r) => r.type === 'solid');
+      const dashedRels = (p.relations || []).filter((r) => r.type === 'dashed');
+      const relHadiths = (p.hadithIds || []).map((hid) => HADITHS[hid]).filter(Boolean);
+
+      document.getElementById('drawerBody').innerHTML = `
+        <!-- Simple Summary -->
+        <p class="text-sm text-ink leading-[1.9]">${escapeHtml(p.summary)}</p>
+
+        <!-- Epithets -->
+        ${p.epithets && p.epithets.length ? `
+          <div>
+            <h3 class="text-xs font-bold text-mutedInk mb-2">أسماؤه وألقابه المشهورة</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.epithets.map((ep) => `<span class="px-2.5 py-1 rounded-xl bg-paper border border-softBorder text-xs font-medium text-emeraldCalm">${escapeHtml(ep)}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Disambiguation Box -->
+        ${p.disambiguation ? `
+          <div class="rounded-2xl bg-amberLight border border-amberWarm/35 p-3.5 space-y-1">
+            <div class="text-xs font-bold text-amberWarm flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amberWarm"></span>
+              <span>انتبه: معلومة يكثر الخلط فيها</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#6E4911] leading-relaxed">${escapeHtml(p.disambiguation)}</p>
+          </div>
+        ` : ''}
+
+        <!-- Relations -->
+        ${(solidRels.length || dashedRels.length) ? `
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold text-mutedInk">علاقاته بالأنبياء الآخرين</h3>
+            ${solidRels.map((r) => {
+              const other = prophetById.get(r.target);
+              if (!other) return '';
+              return `
+                <button type="button" onclick="openDrawer('${other.id}')" class="w-full text-right p-3 rounded-xl bg-emeraldLight/60 border border-emeraldCalm/20 hover:border-emeraldCalm transition flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-amiri text-lg font-bold text-emeraldCalm">${escapeHtml(formatProphetName(other))}</div>
+                    <div class="text-xs text-mutedInk">${escapeHtml(r.label)}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-card text-emeraldCalm border border-emeraldCalm/25 text-[10px] font-semibold shrink-0">ثابت بنص</span>
+                </button>
+              `;
+            }).join('')}
+
+            ${dashedRels.length ? (isDetails ? dashedRels.map((r) => {
+              const other = prophetById.get(r.target);
+              if (!other) return '';
+              return `
+                <button type="button" onclick="openDrawer('${other.id}')" class="w-full text-right p-3 rounded-xl bg-[#F6F3EC] border border-dashed border-warmGray/60 hover:border-amberWarm transition flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-amiri text-lg font-bold text-ink">${escapeHtml(formatProphetName(other))}</div>
+                    <div class="text-xs text-warmGray">${escapeHtml(r.label)}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-card text-warmGray border border-dashed border-warmGray/60 text-[10px] font-semibold shrink-0">فيه خلاف</span>
+                </button>
+              `;
+            }).join('') : `
+              <details class="rounded-xl bg-[#F6F3EC] border border-dashed border-warmGray/50 p-2.5">
+                <summary class="text-xs font-medium text-warmGray cursor-pointer">عرض علاقات فيها خلاف (${dashedRels.length})</summary>
+                <div class="space-y-2 mt-2">
+                  ${dashedRels.map((r) => {
+                    const other = prophetById.get(r.target);
+                    if (!other) return '';
+                    return `
+                      <button type="button" onclick="openDrawer('${other.id}')" class="w-full text-right p-2.5 rounded-lg bg-card border border-dashed border-warmGray/50 flex items-center justify-between gap-2">
+                        <div>
+                          <div class="font-amiri text-base font-bold text-ink">${escapeHtml(formatProphetName(other))}</div>
+                          <div class="text-[11px] text-warmGray">${escapeHtml(r.label)}</div>
+                        </div>
+                        <span class="text-[10px] text-warmGray font-semibold">فيه خلاف</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </details>
+            `) : ''}
+          </div>
+        ` : ''}
+
+        <!-- Contextual Hadiths -->
+        ${relHadiths.length ? `
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold text-mutedInk">أحاديث مرتبطة</h3>
+            ${relHadiths.map((h) => `
+              <div class="rounded-xl bg-paper border border-softBorder p-3.5 space-y-1.5">
+                <div class="text-xs font-bold text-emeraldCalm">${escapeHtml(h.title)}</div>
+                <p class="font-amiri text-base sm:text-[17px] text-ink leading-[1.95]">${escapeHtml(state.tashkeel === 'none' ? stripDiacritics(h.text) : h.text)}</p>
+                <div class="text-[11px] text-mutedInk">${escapeHtml(h.source)}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <!-- References (Accordion in Simple, Open in Details) -->
+        <details class="rounded-xl border border-softBorder bg-paper/60" ${isDetails ? 'open' : ''}>
+          <summary class="px-3.5 py-2.5 text-xs font-bold text-emeraldCalm cursor-pointer select-none flex items-center justify-between">
+            <span>عرض المصادر والآيات (${p.refs.length})</span>
+            <span class="text-[10px] text-mutedInk">▼</span>
+          </summary>
+          <ul class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-mutedInk border-t border-softBorder/60">
+            ${p.refs.map((ref) => `<li class="flex items-start gap-1.5"><span class="text-emeraldCalm">•</span><span>${escapeHtml(ref)}</span></li>`).join('')}
+          </ul>
+        </details>
+      `;
+
+      document.getElementById('detailDrawer').classList.remove('is-closed');
+      document.getElementById('detailDrawer').classList.add('is-open');
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('detailDrawer').classList.add('is-closed');
+      document.getElementById('detailDrawer').classList.remove('is-open');
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      state.selectedId = null;
+      document.querySelectorAll('.prophet-card').forEach((el) => el.classList.remove('is-selected'));
+    }
+
+    /* ---------------------------------------------------------
+       9. TOOLTIP MODAL & TOAST
+       --------------------------------------------------------- */
+    function openQModal(title, body) {
+      document.getElementById('qModalTitle').textContent = title;
+      document.getElementById('qModalBody').textContent = body;
+      document.getElementById('qModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeQModal() {
+      document.getElementById('qModalBackdrop').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    /* ---------------------------------------------------------
+       10. UPDATE UI & CONTROLS
+       --------------------------------------------------------- */
+    function updateFilterStatus() {
+      const hasFilter = state.activeFilter !== 'all' || state.searchQuery.trim() !== '';
+      const bar = document.getElementById('filterStatusBar');
+      if (hasFilter) {
+        const count = getMatchSet().size;
+        document.getElementById('filterStatusText').textContent = `النتائج المطابقة: ${count} من 25 نبياً`;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function updateStaticLabels() {
+      document.querySelectorAll('[data-ui-ar]').forEach((el) => {
+        el.textContent = state.tashkeel === 'full' ? el.getAttribute('data-ui-full') : el.getAttribute('data-ui-ar');
+      });
+      const sub = document.getElementById('headerSubtitle');
+      sub.textContent = state.tashkeel === 'none'
+        ? 'الأنبياء المذكورون بالاسم في القرآن الكريم، من آدم إلى محمد ﷺ'
+        : 'الأنبياء المذكورون بالاسم في القرآن الكريم، من آدَمَ إلى مُحَمَّدٍ ﷺ';
+
+      const tashkeelText = { smart: 'تشكيل ذكي', full: 'تشكيل كامل', none: 'بدون تشكيل' };
+      document.getElementById('tashkeelLabel').textContent = tashkeelText[state.tashkeel];
+      document.getElementById('tashkeelDot').className = state.tashkeel === 'none'
+        ? 'w-2 h-2 rounded-full bg-warmGray/50'
+        : 'w-2 h-2 rounded-full bg-emeraldCalm';
+
+      const enBtn = document.getElementById('englishToggleBtn');
+      enBtn.className = state.showEnglish
+        ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emeraldCalm border border-emeraldCalm text-white transition shadow-sm'
+        : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-card border border-softBorder text-mutedInk hover:border-emeraldCalm hover:text-emeraldCalm transition shadow-sm';
+    }
+
+    function renderAll() {
+      updateStaticLabels();
+      renderLegend();
+      renderStations();
+      renderExtras();
+      updateFilterStatus();
+      if (state.selectedId) openDrawer(state.selectedId);
+    }
+
+    /* ---------------------------------------------------------
+       11. EVENT LISTENERS
+       --------------------------------------------------------- */
+    // Segmented Mode Toggle
+    const modeSimpleBtn = document.getElementById('modeSimpleBtn');
+    const modeDetailsBtn = document.getElementById('modeDetailsBtn');
+
+    function setMode(mode) {
+      state.mode = mode;
+      const isSimple = mode === 'simple';
+      modeSimpleBtn.setAttribute('aria-selected', String(isSimple));
+      modeDetailsBtn.setAttribute('aria-selected', String(!isSimple));
+      modeSimpleBtn.className = isSimple
+        ? 'flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-card text-emeraldCalm shadow-sm'
+        : 'flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-mutedInk hover:text-ink';
+      modeDetailsBtn.className = !isSimple
+        ? 'flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-card text-emeraldCalm shadow-sm'
+        : 'flex-1 sm:flex-initial px-4 sm:flex-initial px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-mutedInk hover:text-ink';
+      renderAll();
+    }
+
+    modeSimpleBtn.addEventListener('click', () => setMode('simple'));
+    modeDetailsBtn.addEventListener('click', () => setMode('details'));
+
+    // Tashkeel 3-state cycle
+    document.getElementById('tashkeelCycleBtn').addEventListener('click', () => {
+      const order = ['smart', 'full', 'none'];
+      state.tashkeel = order[(order.indexOf(state.tashkeel) + 1) % order.length];
+      renderAll();
+    });
+
+    // English Toggle
+    document.getElementById('englishToggleBtn').addEventListener('click', () => {
+      state.showEnglish = !state.showEnglish;
+      renderAll();
+    });
+
+    // Search
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderStations();
+      updateFilterStatus();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderStations();
+      updateFilterStatus();
+    });
+
+    // Filter Pills
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-pill').forEach((b) => {
+          const active = b.getAttribute('data-filter') === state.activeFilter;
+          b.className = active
+            ? 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition bg-emeraldCalm text-white border-emeraldCalm'
+            : 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-card text-mutedInk border-softBorder hover:border-emeraldCalm hover:text-emeraldCalm';
+        });
+        renderStations();
+        updateFilterStatus();
+      });
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.searchQuery = '';
+      state.activeFilter = 'all';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      document.querySelectorAll('.filter-pill').forEach((b) => {
+        const active = b.getAttribute('data-filter') === 'all';
+        b.className = active
+          ? 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition bg-emeraldCalm text-white border-emeraldCalm'
+          : 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition bg-card text-mutedInk border-softBorder hover:border-emeraldCalm hover:text-emeraldCalm';
+      });
+      renderStations();
+      updateFilterStatus();
+    });
+
+    // Drawer Controls
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    document.getElementById('prevProphetBtn').addEventListener('click', () => {
+      const idx = PROPHETS.findIndex((p) => p.id === state.selectedId);
+      openDrawer(PROPHETS[(idx - 1 + PROPHETS.length) % PROPHETS.length].id);
+    });
+
+    document.getElementById('nextProphetBtn').addEventListener('click', () => {
+      const idx = PROPHETS.findIndex((p) => p.id === state.selectedId);
+      openDrawer(PROPHETS[(idx + 1) % PROPHETS.length].id);
+    });
+
+    // Copy summary using document.execCommand('copy') for iframe safety
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const p = prophetById.get(state.selectedId);
+      if (!p) return;
+      const lines = [
+        `${p.name} ${p.honorific} (${p.nameEn})`,
+        p.epithets && p.epithets.length ? `الألقاب: ${p.epithets.join('، ')}` : '',
+        p.summary,
+        p.disambiguation ? `ملاحظة: ${p.disambiguation}` : '',
+        `المراجع: ${p.refs.join('؛ ')}`
+      ].filter(Boolean).join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = lines;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم النسخ');
+      } catch (_) {
+        showToast('تعذّر النسخ');
+      }
+      ta.remove();
+    });
+
+    // Tooltip Modal Close
+    document.getElementById('qModalClose').addEventListener('click', closeQModal);
+    document.getElementById('qModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'qModalBackdrop') closeQModal();
+    });
+
+    // Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeQModal();
+      }
+    });
+
+    // Download JSON
+    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+      const payload = {
+        project: 'خريطة الأنبياء الـ 25 — نسخة مبسّطة للجميع',
+        status: 'نسخة أولية قيد المراجعة العلمية النهائية من أهل الاختصاص قبل النشر العام',
+        approved_sources: APPROVED_SOURCES,
+        prophets: PROPHETS,
+        excluded_characters: EXCLUDED_CHARACTERS,
+        contextual_hadiths: HADITHS,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'prophets_25_simple.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل الملف');
+    });
+
+    // Initial Boot
+    renderAll();
+  </script>
+</body>
+</html>
